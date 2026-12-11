@@ -214,12 +214,11 @@ body{background:radial-gradient(ellipse at 70% 0%,#42105f 0,transparent 44%),lin
 
 /* TV Smart TV layout */
 body.tv-mode{background:#080a10}
-body.tv-mode .sidebar{width:68px;padding:20px 9px}
-body.tv-mode .brand{justify-content:center;padding:0;margin:0 0 28px}
-body.tv-mode .brand-copy,body.tv-mode .side-label,body.tv-mode .nav-item:not([data-page="live"]),body.tv-mode .sidebar-bottom{display:none}
-body.tv-mode .nav-item{justify-content:center;padding:12px 8px;font-size:0}
-body.tv-mode .nav-item .nav-icon{font-size:20px}
-body.tv-mode .main-content{margin-left:68px;padding:0 clamp(16px,2vw,30px)}
+body.tv-mode .sidebar{width:250px;padding:27px 18px 17px}
+body.tv-mode .brand{justify-content:flex-start;padding:0 8px;margin-bottom:43px}
+body.tv-mode .brand-copy,body.tv-mode .side-label,body.tv-mode .sidebar-bottom{display:initial}
+body.tv-mode .nav-item{justify-content:flex-start;padding:12px;font-size:12px}
+body.tv-mode .main-content{margin-left:250px;padding:0 clamp(22px,3.3vw,54px)}
 body.tv-mode .topbar{display:none}
 #tv-page{padding-top:0;min-height:calc(100vh - 20px)}
 .tv-toolbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #ffffff13}
@@ -230,11 +229,7 @@ body.tv-mode .topbar{display:none}
 .tv-toolbar-actions{display:flex;align-items:center;gap:9px}
 .tv-tool{width:36px;height:36px;border:1px solid #ffffff16;border-radius:10px;background:#151925;color:#c9c7d8;font-size:19px}
 .tv-clock{font-size:12px;font-weight:800;letter-spacing:1px;margin-left:7px;color:#f4efff}
-.tv-workspace{display:grid;grid-template-columns:58px minmax(0,1fr);gap:17px;padding-top:18px}
-.tv-rail{display:flex;align-items:center;flex-direction:column;gap:12px;padding:12px 5px;border:1px solid #ffffff12;border-radius:13px;background:#10131d;min-height:520px}
-.tv-rail-btn{width:40px;height:40px;border:0;border-radius:11px;background:transparent;color:#85899e;font-size:20px}
-.tv-rail-btn.active,.tv-rail-btn:focus-visible{background:#8a6bff2c;color:#c9baff;outline:1px solid #a58aff}
-.tv-free-tag{writing-mode:vertical-rl;transform:rotate(180deg);margin-top:auto;padding:9px 6px;border-radius:6px;background:#f07828;color:#fff;font-size:9px;font-weight:900;letter-spacing:1px}
+.tv-workspace{display:block;padding-top:18px}
 .tv-main-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,310px);gap:18px;min-width:0}
 .tv-left-column{min-width:0}
 .tv-player-panel{padding:0;background:transparent;border:0;overflow:visible;display:flex;flex-direction:column;min-width:0}
@@ -267,5 +262,5 @@ body.tv-mode .topbar{display:none}
 .tv-channel-arrow{font-size:25px;color:#b7a2ff}
 .tv-list-hint{padding:12px 13px;border-top:1px solid #ffffff12;color:#82889c;font-size:9px;display:flex;justify-content:space-between;gap:8px}
 .tv-list-hint span{color:#b4a2e6}
-@media(max-width:950px){.tv-main-grid{grid-template-columns:minmax(0,1fr) 245px;gap:12px}.tv-workspace{gap:11px}.tv-screen{min-height:370px}}
-@media(max-width:680px){body.tv-mode .sidebar{display:none}body.tv-mode .main-content{margin-left:0;padding:0 12px}.tv-toolbar{height:62px}.tv-vip{padding:8px 10px}.tv-vip span{display:none}.tv-toolbar-actions{gap:4px}.tv-tool{width:31px;height:32px}.tv-workspace{grid-template-columns:42px minmax(0,1fr);gap:8px}.tv-rail{min-height:420px}.tv-rail-btn{width:32px;height:34px}.tv-main-grid{grid-template-columns:1fr}.tv-channel-panel{max-height:260px;order:2}.tv-screen{min-height:300px}.tv-channel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tv-channel{min-height:58px}.tv-channel-logo{width:35px;height:35px;flex-basis:35px}.tv-player-actions{gap:7px}.tv-action-btn{min-width:0;flex:1;padding:10px 8px;gap:7px}.tv-action-btn small{font-size:9px}}
+@media(max-width:950px){.tv-main-grid{grid-template-columns:minmax(0,1fr) 245px;gap:12px}.tv-screen{min-height:370px}}
+@media(max-width:680px){body.tv-mode .main-content{margin-left:250px;padding:0 12px}.tv-toolbar{height:62px}.tv-vip{padding:8px 10px}.tv-vip span{display:none}.tv-toolbar-actions{gap:4px}.tv-tool{width:31px;height:32px}.tv-main-grid{grid-template-columns:1fr}.tv-channel-panel{max-height:260px;order:2}.tv-screen{min-height:300px}.tv-channel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tv-channel{min-height:58px}.tv-channel-logo{width:35px;height:35px;flex-basis:35px}.tv-player-actions{gap:7px}.tv-action-btn{min-width:0;flex:1;padding:10px 8px;gap:7px}.tv-action-btn small{font-size:9px}}
