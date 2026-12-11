@@ -135,3 +135,22 @@ body{background:radial-gradient(ellipse at 70% 0%,#42105f 0,transparent 44%),lin
  .media-card{flex-basis:116px}
  .poster{height:164px}
 }
+
+/* Refined icon system: consistent Lucide-like outline SVGs */
+.nav-icon,.category-symbol,.search-icon,.empty-icon{display:grid;place-items:center;flex-shrink:0}
+.nav-icon{width:22px;height:22px}
+.nav-icon svg,.category-symbol svg,.search-icon svg,.icon-button svg,.upgrade-orb svg,.empty-icon svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item{position:relative}
+.nav-item.active .nav-icon{color:#f3e7ff}
+.category-symbol{width:39px;height:39px;flex:0 0 39px;border-radius:12px}
+.category-symbol svg{width:20px;height:20px;stroke-width:1.75}
+.search-icon{width:18px;height:18px}
+.search-icon svg{width:18px;height:18px;stroke-width:1.9}
+.icon-button{display:grid;place-items:center}
+.icon-button svg{width:18px;height:18px}
+.upgrade-orb svg{width:16px;height:16px;stroke-width:1.6}
+.empty-icon{width:54px;height:54px;margin:0 auto;border-radius:16px;background:#c4a0ff18;color:#d8bcff}
+.empty-icon svg{width:25px;height:25px}
+.category-card:hover .category-symbol{transform:translateY(-1px);filter:brightness(1.15)}
+.category-symbol{transition:transform .2s,filter .2s}
+@media(max-width:760px){.nav-icon{width:22px;height:22px}.category-symbol{width:32px;height:32px;flex-basis:32px}}
