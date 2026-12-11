@@ -96,11 +96,52 @@
       </section>
 
 
-      <section class="page-view hidden" id="tv-page">
-        <div class="tv-heading"><div><p class="eyebrow">TELEVISIÓN EN VIVO</p><h1>TV en vivo</h1><p>Elige un canal de la lista para ver su panel de reproducción.</p></div><span class="tv-demo-label"><i></i> INTERFAZ DE DEMOSTRACIÓN</span></div>
-        <div class="tv-layout">
-          <aside class="tv-channel-panel"><div class="tv-panel-heading"><div><strong>Canales</strong><small id="tv-channel-count">4 canales</small></div><span class="tv-live-pill">TV</span></div><div class="tv-channel-list" id="tv-channel-list"></div></aside>
-          <section class="tv-player-panel"><div class="tv-player-top"><div><span class="tv-player-kicker">REPRODUCTOR</span><h2 id="tv-playing-title">Selecciona un canal</h2></div><span class="tv-status"><i></i> PREVISUALIZACIÓN</span></div><div class="tv-screen" id="tv-screen"><div class="tv-screen-glow"></div><div class="tv-screen-content"><div class="tv-screen-logo">W</div><span class="tv-screen-overline">WITY BOX</span><h3 id="tv-screen-title">Tu televisión,<br>en un solo lugar.</h3><p id="tv-screen-description">Selecciona un canal de la lista para mostrarlo aquí.</p><span class="tv-screen-note">FUENTE DE VIDEO PENDIENTE</span></div></div><div class="tv-player-details"><div><span>CANAL SELECCIONADO</span><strong id="tv-detail-name">Ninguno</strong></div><div><span>ESTADO</span><strong id="tv-detail-status">Esperando selección</strong></div></div><p class="tv-source-note">Esta versión contiene solo la interfaz. La reproducción real se activará cuando configuremos una fuente de TV autorizada.</p></section>
+      <section class="page-view hidden tv-mode-view" id="tv-page">
+        <header class="tv-toolbar">
+          <a class="tv-brand" href="#" data-page="live"><span class="tv-brand-mark">W</span><strong>WITY <b>BOX</b></strong></a>
+          <button class="tv-vip" id="tv-vip-button">✦ <span>Ser Miembro VIP</span></button>
+          <div class="tv-toolbar-actions">
+            <button class="tv-tool" id="tv-search-button" aria-label="Buscar">⌕</button>
+            <button class="tv-tool" id="tv-filter-button" aria-label="Filtrar">☷</button>
+            <button class="tv-tool" data-page="history" aria-label="Historial">◷</button>
+            <button class="tv-tool" aria-label="Perfil">♙</button>
+            <button class="tv-tool" id="notification-button-tv" aria-label="Notificaciones">♧</button>
+            <time class="tv-clock" id="tv-clock">22:00</time>
+          </div>
+        </header>
+        <div class="tv-workspace">
+          <nav class="tv-rail" aria-label="Secciones TV">
+            <button class="tv-rail-btn active" data-page="live" aria-label="TV en vivo">▣</button>
+            <button class="tv-rail-btn" data-page="movies" aria-label="Películas">▤</button>
+            <button class="tv-rail-btn" data-page="series" aria-label="Series">▣</button>
+            <button class="tv-rail-btn" data-page="favorites" aria-label="Favoritos">☆</button>
+            <button class="tv-rail-btn" data-page="home" aria-label="Inicio">⌂</button>
+            <span class="tv-free-tag">GRATIS</span>
+          </nav>
+          <div class="tv-main-grid">
+            <section class="tv-left-column">
+              <div class="tv-player-panel">
+                <div class="tv-screen" id="tv-screen" tabindex="0" aria-label="Reproductor de televisión">
+                  <div class="tv-screen-glow"></div>
+                  <div class="tv-screen-content"><div class="tv-screen-logo">W</div><span class="tv-screen-overline">WITY BOX TV</span><h3 id="tv-screen-title">Selecciona un canal</h3><p id="tv-screen-description">Usa las flechas para elegir un canal.</p><span class="tv-screen-note">VISTA PREVIA · FUENTE PENDIENTE</span></div>
+                  <div class="tv-screen-caption"><span class="tv-live-dot"></span><strong id="tv-playing-title">ESPN 3 Central HD+</strong></div>
+                  <button class="tv-fullscreen" id="tv-fullscreen" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
+                  <span class="tv-demo-watermark">DEMO</span>
+                </div>
+                <div class="tv-player-actions">
+                  <button class="tv-action-btn focused" data-tv-action="categories"><span>▦</span><small>Categorías</small></button>
+                  <button class="tv-action-btn" data-tv-action="favorites"><span>☆</span><small>Favoritos</small></button>
+                  <button class="tv-action-btn" id="tv-search-action"><span>⌕</span><small>Buscar</small></button>
+                </div>
+                <p class="tv-source-note">La reproducción real se habilitará al conectar una fuente de TV autorizada.</p>
+              </div>
+            </section>
+            <aside class="tv-channel-panel">
+              <div class="tv-panel-heading"><div><strong>Canales</strong><small id="tv-channel-count">4 canales</small></div><span class="tv-live-pill">EN VIVO</span></div>
+              <div class="tv-channel-list" id="tv-channel-list" aria-label="Lista de canales"></div>
+              <div class="tv-list-hint">↑ ↓ Cambiar canal <span>ENTER Seleccionar</span></div>
+            </aside>
+          </div>
         </div>
       </section>
 
