@@ -9,6 +9,7 @@ function createWindow() {
     minHeight: 680,
     backgroundColor: "#090b14",
     title: "WITY BOX",
+    icon: path.join(__dirname, "..", "assets", "wity-box.png"),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
