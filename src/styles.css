@@ -199,3 +199,14 @@ body{background:radial-gradient(ellipse at 70% 0%,#42105f 0,transparent 44%),lin
 .tv-source-note{font-size:9px;line-height:1.5;color:#b99acb;margin:5px 0 0}
 @media(max-width:850px){.tv-layout{grid-template-columns:minmax(175px,225px) minmax(0,1fr);gap:10px}.tv-player-panel{padding:12px}.tv-screen{min-height:270px}.tv-status{display:none}}
 @media(max-width:620px){.tv-heading{align-items:flex-start;flex-direction:column;padding:10px 0 16px}.tv-heading h1{font-size:27px}.tv-layout{grid-template-columns:1fr;min-height:0}.tv-channel-panel{order:1}.tv-player-panel{order:2}.tv-channel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tv-channel{min-height:62px;padding:8px;gap:8px}.tv-channel-logo{width:35px;height:35px;flex-basis:35px;font-size:10px}.tv-channel-copy strong{font-size:9px}.tv-channel-arrow{display:none}.tv-screen{min-height:240px}.tv-player-details{gap:18px}}
+
+
+/* TV: dar prioridad visual al reproductor */
+.tv-layout{grid-template-columns:minmax(190px,235px) minmax(0,1fr);gap:16px;min-height:610px}
+.tv-player-panel{padding:20px}
+.tv-screen{min-height:440px}
+.tv-player-top h2{font-size:18px}
+.tv-screen-content h3{font-size:clamp(27px,3.2vw,42px)}
+.tv-screen-logo{width:68px;height:68px;font-size:40px}
+@media(max-width:850px){.tv-layout{grid-template-columns:minmax(170px,205px) minmax(0,1fr);min-height:540px}.tv-screen{min-height:380px}}
+@media(max-width:620px){.tv-layout{grid-template-columns:1fr;min-height:0}.tv-screen{min-height:330px}.tv-player-panel{padding:15px}}
