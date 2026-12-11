@@ -6,13 +6,14 @@
   "author": "TronixHn",
   "license": "UNLICENSED",
   "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder --win",
-    "dist:portable": "electron-builder --win portable"
+    "start": "node scripts/prepare-icon.js && electron .",
+    "dist": "node scripts/prepare-icon.js && electron-builder --win",
+    "dist:portable": "node scripts/prepare-icon.js && electron-builder --win portable"
   },
   "devDependencies": {
     "electron": "^35.0.0",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "sharp": "^0.34.5"
   },
   "build": {
     "appId": "com.tronixhn.witybox",
@@ -22,9 +23,12 @@
     },
     "files": [
       "src/**/*",
+      "assets/**/*",
+      "scripts/**/*",
       "package.json"
     ],
     "win": {
+      "icon": "assets/wity-box.ico",
       "target": [
         "nsis",
         "portable"
@@ -34,7 +38,9 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/wity-box.ico",
+      "uninstallerIcon": "assets/wity-box.ico"
     }
   }
 }
