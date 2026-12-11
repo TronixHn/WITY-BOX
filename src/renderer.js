@@ -13,19 +13,20 @@ const loadSet=key=>{try{return new Set(JSON.parse(localStorage.getItem(key)||"[]
 const favorites=loadSet("wity-favorites"), history=loadSet("wity-history");
 let currentPage="home",currentItem=null,currentFilter="all",toastTimer;
 const tvChannels=[
- {id:"news",name:"WITY Noticias",category:"Noticias",initials:"WN",color:"#6e59c7",description:"Canal informativo de demostración."},
+ {id:"espn3",name:"ESPN 3 Central HD+",category:"Deportes",initials:"E3",color:"#c52d35",description:"Vista previa de ESPN 3 Central HD+ · Canal de demostración."},
  {id:"sports",name:"WITY Deportes",category:"Deportes",initials:"WD",color:"#167e86",description:"Canal deportivo de demostración."},
+ {id:"news",name:"WITY Noticias",category:"Noticias",initials:"WN",color:"#6e59c7",description:"Canal informativo de demostración."},
  {id:"cinema",name:"WITY Cine",category:"Cine",initials:"WC",color:"#a65b42",description:"Canal de cine de demostración."},
  {id:"music",name:"WITY Música",category:"Música",initials:"WM",color:"#9b4e91",description:"Canal musical de demostración."}
 ];
-let selectedTvChannel=null;
+let selectedTvChannel="espn3";let tvChannelIndex=0;
 function renderTv(){
  $("#tv-channel-count").textContent=tvChannels.length+" canales";
- $("#tv-channel-list").innerHTML=tvChannels.map(channel=>`<button class="tv-channel ${selectedTvChannel===channel.id?"selected":""}" data-tv-channel="${channel.id}" style="--channel-color:${channel.color}"><span class="tv-channel-logo">${channel.initials}</span><span class="tv-channel-copy"><strong>${channel.name}</strong><small>${channel.category}</small></span><span class="tv-channel-arrow">›</span></button>`).join("");
+ $("#tv-channel-list").innerHTML=tvChannels.map((channel,index)=>`<button class="tv-channel ${selectedTvChannel===channel.id?"selected":""}" data-tv-channel="${channel.id}" data-tv-index="${index}" style="--channel-color:${channel.color}" tabindex="0"><span class="tv-channel-logo">${channel.initials}</span><span class="tv-channel-copy"><strong>${channel.name}</strong><small>${channel.category}</small></span><span class="tv-channel-arrow">›</span></button>`).join("");
  if(selectedTvChannel) updateTvPlayer();
 }
 function updateTvPlayer(){
- const channel=tvChannels.find(item=>item.id===selectedTvChannel);if(!channel)return;
+ const channel=tvChannels.find(item=>item.id===selectedTvChannel);if(!channel)return;tvChannelIndex=tvChannels.indexOf(channel);
  $("#tv-playing-title").textContent=channel.name;
  $("#tv-screen-title").textContent=channel.name;
  $("#tv-screen-description").textContent=channel.description;
@@ -56,7 +57,7 @@ function renderLibrary(){
 }
 const titles={home:"Inicio",live:"TV en vivo",movies:"Películas",series:"Series",favorites:"Mi lista",history:"Vistos recientemente",settings:"Configuración"};
 function navigate(page){
- if(!titles[page])return;currentPage=page;
+ if(!titles[page])return;currentPage=page;document.body.classList.toggle("tv-mode",page==="live");
  $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  $("#page-label").textContent=titles[page];
  $("#home-page").classList.toggle("hidden",page!=="home");
@@ -77,11 +78,16 @@ function openDetail(id){const item=demoItems.find(x=>x.id===id);if(!item)return;
 function closeModal(){$("#detail-modal").classList.add("hidden");currentItem=null}
 document.addEventListener("click",e=>{
  const tvChannel=e.target.closest("[data-tv-channel]");if(tvChannel){selectedTvChannel=tvChannel.dataset.tvChannel;renderTv();return;}
+ const tvAction=e.target.closest("[data-tv-action]");if(tvAction){$(".tv-action-btn").forEach(b=>b.classList.toggle("focused",b===tvAction));if(tvAction.dataset.tvAction==="favorites")showToast("Tus canales favoritos aparecerán aquí.");else showToast("Categorías de TV de demostración.");return;}
  const page=e.target.closest("[data-page]");if(page){e.preventDefault();navigate(page.dataset.page);return}
  const fav=e.target.closest("[data-favorite]");if(fav){e.stopPropagation();toggleFavorite(Number(fav.dataset.favorite));return}
  const card=e.target.closest("[data-item]");if(card)openDetail(Number(card.dataset.item));
 });
-document.addEventListener("keydown",e=>{const card=e.target.closest("[data-item]");if(card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openDetail(Number(card.dataset.item))}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#search-input").focus()}if(e.key==="Escape")closeModal()});
+document.addEventListener("keydown",e=>{
+ if(currentPage==="live"&&["ArrowDown","ArrowUp"].includes(e.key)){e.preventDefault();tvChannelIndex=(tvChannelIndex+(e.key==="ArrowDown"?1:-1)+tvChannels.length)%tvChannels.length;selectedTvChannel=tvChannels[tvChannelIndex].id;renderTv();$("#tv-channel-list").querySelectorAll(".tv-channel")[tvChannelIndex]?.focus();return;}
+ if(currentPage==="live"&&e.key==="ArrowLeft"){e.preventDefault();$("#tv-screen").focus();return;}
+ if(currentPage==="live"&&e.key==="ArrowRight"){e.preventDefault();$("#tv-channel-list").querySelectorAll(".tv-channel")[tvChannelIndex]?.focus();return;}
+ const card=e.target.closest("[data-item]");if(card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openDetail(Number(card.dataset.item))}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#search-input").focus()}if(e.key==="Escape")closeModal()});
 $("#modal-close").addEventListener("click",closeModal);
 $("#detail-modal").addEventListener("click",e=>{if(e.target.id==="detail-modal")closeModal()});
 $("#modal-favorite").addEventListener("click",()=>{if(currentItem)toggleFavorite(currentItem.id)});
@@ -90,3 +96,12 @@ $$(".filter-pill").forEach(button=>button.addEventListener("click",()=>{currentF
 $("#notification-button").addEventListener("click",()=>showToast("No tienes notificaciones nuevas."));
 const today=new Intl.DateTimeFormat("es",{day:"2-digit",month:"short",year:"numeric"}).format(new Date()).toUpperCase();$("#today-date").textContent=today;
 renderFeatured();
+
+$("#tv-search-button")?.addEventListener("click",()=>{$("#search-input").focus();showToast("Escribe para buscar contenido.");});
+$("#tv-search-action")?.addEventListener("click",()=>{$("#tv-search-button").click();});
+$("#tv-filter-button")?.addEventListener("click",()=>showToast("Filtros de canales próximamente."));
+$("#notification-button-tv")?.addEventListener("click",()=>showToast("No tienes notificaciones nuevas."));
+$("#tv-vip-button")?.addEventListener("click",()=>showToast("La sección VIP estará disponible próximamente."));
+$("#tv-fullscreen")?.addEventListener("click",()=>{const screen=$("#tv-screen");if(!document.fullscreenElement)screen.requestFullscreen?.().catch(()=>showToast("Pantalla completa no disponible."));else document.exitFullscreen?.();});
+const updateTvClock=()=>{const now=new Date();$("#tv-clock").textContent=now.toLocaleTimeString("es-HN",{hour:"2-digit",minute:"2-digit",hour12:false});};
+updateTvClock();setInterval(updateTvClock,30000);
