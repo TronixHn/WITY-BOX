@@ -17,26 +17,26 @@
 
       <div class="side-label">MENÚ PRINCIPAL</div>
       <nav class="nav-list" aria-label="Navegación principal">
-        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Inicio</button>
-        <button class="nav-item" data-page="live"><span class="nav-icon">▣</span>TV en vivo <span class="nav-live"></span></button>
-        <button class="nav-item" data-page="movies"><span class="nav-icon">▻</span>Películas</button>
-        <button class="nav-item" data-page="series"><span class="nav-icon">▤</span>Series</button>
+        <button class="nav-item active" data-page="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Inicio</button>
+        <button class="nav-item" data-page="live"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m10 10 5 2.5-5 2.5z"/></svg></span>TV en vivo <span class="nav-live"></span></button>
+        <button class="nav-item" data-page="movies"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>Películas</button>
+        <button class="nav-item" data-page="series"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Series</button>
       </nav>
 
       <div class="side-label collection-label">TU COLECCIÓN</div>
       <nav class="nav-list">
-        <button class="nav-item" data-page="favorites"><span class="nav-icon">♡</span>Mi lista</button>
-        <button class="nav-item" data-page="history"><span class="nav-icon">◷</span>Vistos recientemente</button>
+        <button class="nav-item" data-page="favorites"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></span>Mi lista</button>
+        <button class="nav-item" data-page="history"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Vistos recientemente</button>
       </nav>
 
       <div class="sidebar-bottom">
         <div class="upgrade-card">
-          <div class="upgrade-orb">✦</div>
+          <div class="upgrade-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></svg></div>
           <strong>Tu entretenimiento,<br>en un solo lugar.</strong>
           <p>Organiza lo que te gusta y descubre algo nuevo.</p>
           <button class="text-button" data-page="settings">Explorar ajustes <span>→</span></button>
         </div>
-        <button class="nav-item settings-link" data-page="settings"><span class="nav-icon">⚙</span>Configuración</button>
+        <button class="nav-item settings-link" data-page="settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.5 2.6-1.4-.6a8 8 0 0 1-1.6.9l-.2 1.5h-3l-.3-1.5a8 8 0 0 1-1.6-.9l-1.4.6-1.5-2.6 1.1-.9a8 8 0 0 1 0-1.9l-1.1-.9 1.5-2.6 1.4.6a8 8 0 0 1 1.6-.9l.3-1.5h3l.2 1.5a8 8 0 0 1 1.6.9l1.4-.6 1.5 2.6-1.1.9a8 8 0 0 1 0 1.9Z"/></svg></span>Configuración</button>
         <div class="profile">
           <div class="avatar">W</div>
           <div><strong>Mi perfil</strong><small>Experiencia local</small></div>
@@ -50,11 +50,11 @@
         <div class="breadcrumb"><span>WITY BOX</span><i>/</i><strong id="page-label">Inicio</strong></div>
         <div class="top-actions">
           <label class="search-box">
-            <span>⌕</span>
+            <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span>
             <input id="search-input" type="search" placeholder="Buscar películas, series..." autocomplete="off">
             <kbd>⌘ K</kbd>
           </label>
-          <button class="icon-button" id="notification-button" aria-label="Notificaciones">♧</button>
+          <button class="icon-button" id="notification-button" aria-label="Notificaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
           <button class="top-avatar" aria-label="Perfil">W</button>
         </div>
       </header>
@@ -75,10 +75,10 @@
         <section class="quick-section">
           <div class="section-heading"><div><p class="eyebrow">DESCUBRE</p><h2>Explora por categoría</h2></div><span class="section-note">TU CONTENIDO, A TU MANERA</span></div>
           <div class="category-grid">
-            <button class="category-card category-live" data-page="live"><span class="category-symbol">▣</span><span><strong>TV en vivo</strong><small>Canales y programación</small></span><b>↗</b></button>
-            <button class="category-card category-movies" data-page="movies"><span class="category-symbol">▻</span><span><strong>Películas</strong><small>Historias para disfrutar</small></span><b>↗</b></button>
-            <button class="category-card category-series" data-page="series"><span class="category-symbol">▤</span><span><strong>Series</strong><small>Continúa donde quieras</small></span><b>↗</b></button>
-            <button class="category-card category-fav" data-page="favorites"><span class="category-symbol">♡</span><span><strong>Mi lista</strong><small>Tus selecciones guardadas</small></span><b>↗</b></button>
+            <button class="category-card category-live" data-page="live"><span class="category-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m10 10 5 2.5-5 2.5z"/></svg></span><span><strong>TV en vivo</strong><small>Canales y programación</small></span><b>↗</b></button>
+            <button class="category-card category-movies" data-page="movies"><span class="category-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span><strong>Películas</strong><small>Historias para disfrutar</small></span><b>↗</b></button>
+            <button class="category-card category-series" data-page="series"><span class="category-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><strong>Series</strong><small>Continúa donde quieras</small></span><b>↗</b></button>
+            <button class="category-card category-fav" data-page="favorites"><span class="category-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg></span><span><strong>Mi lista</strong><small>Tus selecciones guardadas</small></span><b>↗</b></button>
           </div>
         </section>
 
