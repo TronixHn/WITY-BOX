@@ -12,6 +12,29 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const loadSet=key=>{try{return new Set(JSON.parse(localStorage.getItem(key)||"[]"))}catch{return new Set()}};
 const favorites=loadSet("wity-favorites"), history=loadSet("wity-history");
 let currentPage="home",currentItem=null,currentFilter="all",toastTimer;
+const tvChannels=[
+ {id:"news",name:"WITY Noticias",category:"Noticias",initials:"WN",color:"#6e59c7",description:"Canal informativo de demostración."},
+ {id:"sports",name:"WITY Deportes",category:"Deportes",initials:"WD",color:"#167e86",description:"Canal deportivo de demostración."},
+ {id:"cinema",name:"WITY Cine",category:"Cine",initials:"WC",color:"#a65b42",description:"Canal de cine de demostración."},
+ {id:"music",name:"WITY Música",category:"Música",initials:"WM",color:"#9b4e91",description:"Canal musical de demostración."}
+];
+let selectedTvChannel=null;
+function renderTv(){
+ $("#tv-channel-count").textContent=tvChannels.length+" canales";
+ $("#tv-channel-list").innerHTML=tvChannels.map(channel=>`<button class="tv-channel ${selectedTvChannel===channel.id?"selected":""}" data-tv-channel="${channel.id}" style="--channel-color:${channel.color}"><span class="tv-channel-logo">${channel.initials}</span><span class="tv-channel-copy"><strong>${channel.name}</strong><small>${channel.category}</small></span><span class="tv-channel-arrow">›</span></button>`).join("");
+ if(selectedTvChannel) updateTvPlayer();
+}
+function updateTvPlayer(){
+ const channel=tvChannels.find(item=>item.id===selectedTvChannel);if(!channel)return;
+ $("#tv-playing-title").textContent=channel.name;
+ $("#tv-screen-title").textContent=channel.name;
+ $("#tv-screen-description").textContent=channel.description;
+ $("#tv-detail-name").textContent=channel.name;
+ $("#tv-detail-status").textContent="Seleccionado · Demo";
+ $("#tv-screen").style.setProperty("--screen-accent",channel.color);
+ $("#tv-screen").classList.add("has-channel");
+}
+
 function persist(){try{localStorage.setItem("wity-favorites",JSON.stringify([...favorites]));localStorage.setItem("wity-history",JSON.stringify([...history]))}catch{}}
 function showToast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2400)}
 function posterMarkup(item){const saved=favorites.has(item.id);return `<article class="media-card" data-item="${item.id}" tabindex="0" role="button" aria-label="Ver detalles de ${item.title}"><div class="poster" style="--poster-a:${item.a};--poster-b:${item.b}"><span class="poster-badge">${item.tag}</span><button class="favorite-toggle ${saved?"saved":""}" data-favorite="${item.id}" aria-label="${saved?"Quitar de":"Añadir a"} mi lista">${saved?"♥":"♡"}</button><span class="poster-word">${item.title.toUpperCase()}</span></div><div class="media-info"><strong>${item.title}</strong><small>${item.type} · ${item.year}</small></div></article>`}
@@ -39,7 +62,9 @@ function navigate(page){
  $("#home-page").classList.toggle("hidden",page!=="home");
  $("#library-page").classList.toggle("hidden",!["live","movies","series","favorites","history"].includes(page));
  $("#settings-page").classList.toggle("hidden",page!=="settings");
+ $("#tv-page").classList.toggle("hidden",page!=="live");
  if(page==="home"||page==="settings")return;
+ if(page==="live"){renderTv();return;}
  const labels={live:["TELEVISIÓN","TV en vivo","Tu espacio de canales estará listo cuando conectes una fuente autorizada."],movies:["TU BIBLIOTECA","Películas","Explora títulos de demostración y organiza tus favoritos."],series:["TU BIBLIOTECA","Series","Encuentra tus series y guarda las que quieras ver después."],favorites:["TU COLECCIÓN","Mi lista","Tus títulos guardados aparecerán aquí."],history:["TU ACTIVIDAD","Vistos recientemente","Consulta los títulos que has abierto."]};
  const [eyebrow,title,description]=labels[page];$("#library-eyebrow").textContent=eyebrow;$("#library-title").textContent=title;$("#library-description").textContent=description;
  currentFilter="all";$$(".filter-pill").forEach(b=>b.classList.toggle("selected",b.dataset.filter==="all"));
@@ -51,6 +76,7 @@ function updateModalFavorite(){const saved=favorites.has(currentItem.id);$("#mod
 function openDetail(id){const item=demoItems.find(x=>x.id===id);if(!item)return;currentItem=item;history.delete(id);history.add(id);persist();$("#modal-title").textContent=item.title;$("#modal-description").textContent=item.description;$("#modal-meta").textContent=`${item.type} · ${item.year} · Contenido de demostración`;$("#modal-art").style.background=`linear-gradient(145deg,${item.a},${item.b})`;$("#modal-art span").textContent=item.title.slice(0,1).toUpperCase();updateModalFavorite();$("#detail-modal").classList.remove("hidden");$("#modal-close").focus()}
 function closeModal(){$("#detail-modal").classList.add("hidden");currentItem=null}
 document.addEventListener("click",e=>{
+ const tvChannel=e.target.closest("[data-tv-channel]");if(tvChannel){selectedTvChannel=tvChannel.dataset.tvChannel;renderTv();return;}
  const page=e.target.closest("[data-page]");if(page){e.preventDefault();navigate(page.dataset.page);return}
  const fav=e.target.closest("[data-favorite]");if(fav){e.stopPropagation();toggleFavorite(Number(fav.dataset.favorite));return}
  const card=e.target.closest("[data-item]");if(card)openDetail(Number(card.dataset.item));
