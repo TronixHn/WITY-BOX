@@ -61,7 +61,7 @@ function navigate(page){
  $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  $("#page-label").textContent=titles[page];
  $("#home-page").classList.toggle("hidden",page!=="home");
- $("#library-page").classList.toggle("hidden",!["live","movies","series","favorites","history"].includes(page));
+ $("#library-page").classList.toggle("hidden",!["movies","series","favorites","history"].includes(page));
  $("#settings-page").classList.toggle("hidden",page!=="settings");
  $("#tv-page").classList.toggle("hidden",page!=="live");
  if(page==="home"||page==="settings")return;
