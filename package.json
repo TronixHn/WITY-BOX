@@ -7,8 +7,8 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "node scripts/prepare-icon.js && electron .",
-    "dist": "node scripts/prepare-icon.js && electron-builder --win",
-    "dist:portable": "node scripts/prepare-icon.js && electron-builder --win portable"
+    "dist": "node scripts/prepare-icon.js && electron-builder --win --publish never",
+    "dist:portable": "node scripts/prepare-icon.js && electron-builder --win portable --publish never"
   },
   "devDependencies": {
     "electron": "^35.0.0",
