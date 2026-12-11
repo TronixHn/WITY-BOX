@@ -1,0 +1,48 @@
+name: Generar instalador de WITY BOX
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/build-windows.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wity-box-windows-build
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    name: Compilar para Windows
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Generar instalador y versión portable
+        run: npm run dist
+
+      - name: Publicar archivos EXE como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: WITY-BOX-Windows
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 14
